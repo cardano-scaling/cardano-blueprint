@@ -47,13 +47,13 @@ graph LR
 
 ### State transitions
 
-| From state | Message                 | Parameters         | To state   |
-| :--------- | :---------------------- | ------------------ | :--------- |
-| StIdle     | MsgDone                 |                    | End        |
-| StIdle     | MsgLeiosBlockRequest    | `point`            | StBlock    |
-| StBlock    | MsgLeiosBlock           | `endorser_block`   | StIdle     |
-| StIdle     | MsgLeiosBlockTxsRequest | `point`, `bitmaps` | StBlockTxs |
-| StBlockTxs | MsgLeiosBlockTxs        | `tx_list`          | StIdle     |
+| From state | Message                 | Parameters            | To state   |
+| :--------- | :---------------------- | --------------------- | :--------- |
+| StIdle     | MsgDone                 |                       | End        |
+| StIdle     | MsgLeiosBlockRequest    | `point`               | StBlock    |
+| StBlock    | MsgLeiosBlock           | `endorser_block`      | StIdle     |
+| StIdle     | MsgLeiosBlockTxsRequest | `point`, `txs_bitmap` | StBlockTxs |
+| StBlockTxs | MsgLeiosBlockTxs        | `txs`                 | StIdle     |
 
 ## Codecs
 
@@ -66,11 +66,8 @@ The messages depicted in the state machine follow this CDDL specification:
 
 > [!NOTE]
 >
-> The `endorser_block` and `bitmaps` types remain underspecified
-> pending further protocol design, including whether `tx_list` is
-> length-definite, and the bitmap-based transaction request
-> (`MsgLeiosBlockTxsRequest`) may yet change as the roaring bitmap encoding is
-> still under discussion.
+> See [CIP-0164](https://github.com/cardano-foundation/CIPs/tree/master/CIP-0164#leios-mini-protocols)
+> for the rationale behind these messages.
 >
 > Catch-up oriented batch requests were once expected here
 > (`MsgLeiosBlockRangeRequest` and its replies). They were never implemented
