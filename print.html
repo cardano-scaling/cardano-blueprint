@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-aa226fbe.js";
+            window.path_to_searchindex_js = "searchindex-2dda5161.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-404c79fe.js"></script>
@@ -1435,8 +1435,8 @@ the data.</p>
 <tr><td style="text-align: left">StIdle</td><td style="text-align: left">MsgDone</td><td></td><td style="text-align: left">End</td></tr>
 <tr><td style="text-align: left">StIdle</td><td style="text-align: left">MsgLeiosBlockRequest</td><td><code>point</code></td><td style="text-align: left">StBlock</td></tr>
 <tr><td style="text-align: left">StBlock</td><td style="text-align: left">MsgLeiosBlock</td><td><code>endorser_block</code></td><td style="text-align: left">StIdle</td></tr>
-<tr><td style="text-align: left">StIdle</td><td style="text-align: left">MsgLeiosBlockTxsRequest</td><td><code>point</code>, <code>bitmaps</code></td><td style="text-align: left">StBlockTxs</td></tr>
-<tr><td style="text-align: left">StBlockTxs</td><td style="text-align: left">MsgLeiosBlockTxs</td><td><code>tx_list</code></td><td style="text-align: left">StIdle</td></tr>
+<tr><td style="text-align: left">StIdle</td><td style="text-align: left">MsgLeiosBlockTxsRequest</td><td><code>point</code>, <code>txs_bitmap</code></td><td style="text-align: left">StBlockTxs</td></tr>
+<tr><td style="text-align: left">StBlockTxs</td><td style="text-align: left">MsgLeiosBlockTxs</td><td><code>txs</code></td><td style="text-align: left">StIdle</td></tr>
 </tbody>
 </table>
 </div>
@@ -1458,8 +1458,9 @@ leiosFetchMessage
 msgDone                 = [0]
 msgLeiosBlockRequest    = [1, point]
 msgLeiosBlock           = [2, endorser_block]
-msgLeiosBlockTxsRequest = [3, point, bitmaps]
-msgLeiosBlockTxs        = [4, tx_list]
+
+msgLeiosBlockTxsRequest = [3, point, txs_bitmap] ; 'txs_bitmap' MUST name at least one transaction offset, and only offsets that the endorser block ('point') has.
+msgLeiosBlockTxs        = [4, txs] ; 'txs' MUST include exactly the transactions requested with 'msgLeiosBlockTxsRequest', in the order requested.
 
 point = [base.slotno, eb_hash]
 eb_hash = base.hash
@@ -1471,10 +1472,30 @@ eb_hash = base.hash
 ; blocks are not allowed to be used across era boundaries.
 endorser_block = #6.24(bytes .cbor dijkstra.eb_references)
 
-; Inspired by roaring bitmaps: 64-tx window index to 64-bit presence bitmaps
-bitmaps = { * uint .size 2 =&gt; uint .size 8 }
+; Chunked sparse bitmap: Chunk index to that chunk's presence bitmap, one
+; bit per tx, the most significant bit naming the chunk's first tx. Every
+; chunk is exactly 8 bytes (64 bits), as CIP-0164 specifies.
+;
+; The bitmap's total width is 17152 bits, which is 17142 (maxTxsPerEndorserBlock)
+; rounded up to a multiple of 64.
+; There MUST be at least one and at most 268 chunks.
+;
+; Chunk indices MUST be:
+; 1. strictly ascending (so also without duplicates),
+; 2. in range from [0,267] (first 0, last 267, inclusive).
+;
+; Chunk bitmaps MUST be non-zero (must name an index).
+;
+; Examples:
+; 1. First chunk naming first 3 transactions [0,2] = 0xe0_00_00_00_00_00_00_00 (0xe0 = 0b1110_0000)
+; 2. Last chunk (267) naming all 54 of its valid txs [17088,17141] = 0xff_ff_ff_ff_ff_ff_fc_00 (0xfc = 0b1111_1100)
+txs_bitmap = { + uint .size 2 =&gt; bytes .size 8 }
 
-tx_list = [ *tx ]
+; Non-empty list of transactions.
+;
+; The number of entries MUST be less than or equal to 17142 (maxTxsPerEndorserBlock).
+; All requested transactions MUST be listed in the order they were requested.
+txs = [ +tx ]
 
 ; Endorsed transactions as CBOR-in-CBOR to indicate that neither fetch clients
 ; nor servers will decode this. However, consensus components like leios voting
@@ -1487,11 +1508,8 @@ tx = #6.24(bytes .cbor dijkstra.block_transaction)
 </code></pre>
 <blockquote class="blockquote-tag blockquote-tag-note">
 <p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p>
-<p>The <code>endorser_block</code> and <code>bitmaps</code> types remain underspecified
-pending further protocol design, including whether <code>tx_list</code> is
-length-definite, and the bitmap-based transaction request
-(<code>MsgLeiosBlockTxsRequest</code>) may yet change as the roaring bitmap encoding is
-still under discussion.</p>
+<p>See <a href="https://github.com/cardano-foundation/CIPs/tree/master/CIP-0164#leios-mini-protocols">CIP-0164</a>
+for the rationale behind these messages.</p>
 <p>Catch-up oriented batch requests were once expected here
 (<code>MsgLeiosBlockRangeRequest</code> and its replies). They were never implemented
 and are no longer planned, so they are not specified.</p>
