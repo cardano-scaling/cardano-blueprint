@@ -37,10 +37,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-90ca1495.js";
+            window.path_to_searchindex_js = "searchindex-9124735f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-404c79fe.js"></script>
+        <script src="toc-24e957ad.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -235,7 +235,7 @@
     BP --&gt; C
 </pre>
 
-<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
+<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "consensus/leios-relaying.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
 <div style="break-before: page; page-break-before: always;"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
 <h1 id="principles"><a class="header" href="#principles">Principles</a></h1>
 <p>This section contains general principles to apply when developing Cardano nodes.</p>
@@ -309,7 +309,7 @@ adoption.</p>
 <p>The key point is that, in the Cardano setting, optimisations should be carefully
 considered and it is certainly not the case that better average-case performance
 is always desirable!</p>
-<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
+<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "consensus/leios-relaying.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
 <div style="break-before: page; page-break-before: always;"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
 <h1 id="network"><a class="header" href="#network">Network</a></h1>
 <blockquote class="blockquote-tag blockquote-tag-warning">
@@ -366,7 +366,7 @@ Cardano chain</li>
 <li><a href="https://ouroboros-network.cardano.intersectmbo.org/pdfs/network-design/network-design.pdf">Technical report: Data Diffusion and Network</a>: Original design document of the peer-to-peer network protocols and diffusion semantics</li>
 <li><a href="https://ouroboros-network.cardano.intersectmbo.org/pdfs/network-spec/network-spec.pdf">Ouroboros Network Specification</a>: Document generated from the Haskell implementation of the Cardano network stack. Contains definitions of all mini-protocols and some documentation the connection management.</li>
 </ul>
-<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
+<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "consensus/leios-relaying.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
 <div style="break-before: page; page-break-before: always;"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
 <h1 id="multiplexing"><a class="header" href="#multiplexing">Multiplexing</a></h1>
 <p>The multiplexing layer is a simple binary protocol which runs on top of the
@@ -439,7 +439,7 @@ of payload. Multiple payload segments can be combined to form a full message.</p
 <p>How are multi-segment messages delimited? - there is no ‘start of message’
 flag or ‘N of M’ counter</p>
 </blockquote>
-<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
+<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "consensus/leios-relaying.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
 <hr>
 <ol class="footnote-definition">
 <li id="footnote-agnostic">
@@ -528,7 +528,7 @@ compact binary encoding of JSON, while the schema of valid messages is expressed
 in CDDL (<a href="https://datatracker.ietf.org/doc/rfc8610/">Concise Data Definition
 Language</a>). See <a href="codecs">Codec
 basics</a> for more details.</p>
-<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
+<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "consensus/leios-relaying.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
 <div style="break-before: page; page-break-before: always;"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
 <h1 id="handshake-mini-protocol"><a class="header" href="#handshake-mini-protocol">Handshake mini-protocol</a></h1>
 <p><strong>Mini-protocol number: 0</strong></p>
@@ -682,7 +682,7 @@ refuseReasonVersionMismatch      = [0, [ *versionNumber ] ]
 refuseReasonHandshakeDecodeError = [1, versionNumber, tstr]
 refuseReasonRefused              = [2, versionNumber, tstr]
 </code></pre>
-<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
+<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "consensus/leios-relaying.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
 <div style="break-before: page; page-break-before: always;"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
 <h1 id="chainsync"><a class="header" href="#chainsync">ChainSync</a></h1>
 <p><strong>Mini-protocol number: 2</strong></p>
@@ -877,7 +877,7 @@ serialisedShelleyHeader&lt;era&gt; = #6.24(bytes .cbor era)
 ;# include dijkstra as dijkstra
 ;# import base as base
 </code></pre>
-<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
+<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "consensus/leios-relaying.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
 <div style="break-before: page; page-break-before: always;"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
 <h1 id="blockfetch"><a class="header" href="#blockfetch">BlockFetch</a></h1>
 <p><strong>Mini-protocol number: 3</strong></p>
@@ -1013,7 +1013,7 @@ cardanoBlock = byron.block
 ;# import conway as conway
 ;# import dijkstra as dijkstra
 </code></pre>
-<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
+<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "consensus/leios-relaying.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
 <div style="break-before: page; page-break-before: always;"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
 <h1 id="txsubmission2"><a class="header" href="#txsubmission2">TxSubmission2</a></h1>
 <p><strong>Mini-protocol number: 4</strong></p>
@@ -1197,7 +1197,7 @@ byron.transaction = [0, [byron.tx, [+ byron.twit]]] / [1, any] / [2, any] / [3, 
 ;# include dijkstra as dijkstra
 ;# import base as base
 </code></pre>
-<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
+<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "consensus/leios-relaying.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
 <div style="break-before: page; page-break-before: always;"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
 <h1 id="keepalive"><a class="header" href="#keepalive">KeepAlive</a></h1>
 <p>TODO: fill this section</p>
@@ -1230,7 +1230,7 @@ msgDone = [ 2 ]
 
 ;# import base as base
 </code></pre>
-<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
+<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "consensus/leios-relaying.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
 <div style="break-before: page; page-break-before: always;"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
 <div class="leios-banner">
 <p>This page describes <strong>proposed</strong> changes that are not yet part of the Cardano
@@ -1253,10 +1253,16 @@ fetching them via <a href="network/node-to-node/leios-fetch/README.html">LeiosFe
 intended to run in a pipelined fashion where the client issues multiple
 <code>MsgRequestNext</code> even before receiving a notification, so that the server can
 push announcements to downstream peers with minimal latency.</p>
-<blockquote class="blockquote-tag blockquote-tag-warning">
-<p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>Warning</p>
-<p>TODO: Add more detail about admitted pipeline depth and other punishable requirements</p>
-</blockquote>
+<p>An <code>announcement</code> is a block header, and it is identified by that header’s hash:
+votes for the announced EB sign it (see <a href="#leios-key-registration-and-committee-selection">Leios
+committee</a>), and two different headers of
+one block producer for the same slot are an equivocation, for which honest nodes
+do not vote. See also <a href="#changed-dijkstra-header-hash">Dijkstra header
+hash</a>.</p>
+<p>A node relays what it receives over <code>LeiosNotify</code> to its own downstream peers,
+and holds its upstream peers to the <a href="#protocol-rules">protocol rules</a> below.
+Which announcements and votes it relays, and for how long, is the subject of
+<a href="#relaying-leios-announcements-and-votes">Relaying Leios announcements and votes</a>.</p>
 <h2 id="state-machine-4"><a class="header" href="#state-machine-4">State machine</a></h2>
 <pre class="mermaid">graph LR
    classDef client color:black,fill:PaleGreen,stroke:DarkGreen;
@@ -1287,13 +1293,13 @@ under light load there may be nothing to announce for a long while. A node
 being demoted from hot to warm has a bounded time to shut the protocol down
 cleanly, and losing that race costs the whole connection rather than just this
 mini-protocol.</p>
-<p>Two messages resolve that. <code>MsgCanceled</code> lets the server answer “nothing for
-you” and hand agency back, so the client is never stranded in <code>StBusy</code>. And
-<code>MsgQuit</code> lets the client declare it is leaving without first draining the
-replies it has outstanding – it may be pipelining many requests, and waiting
-for each in turn would make shutdown latency a function of pipeline depth. The
-server closes with <code>MsgDone</code>, so termination is a two-step handshake rather
-than a unilateral act by either side.</p>
+<p>Two messages resolve that. <code>MsgQuit</code> lets the client declare it is leaving
+without first draining the replies it has outstanding – it may be pipelining
+many requests, and waiting for each in turn would make shutdown latency a
+function of pipeline depth. <code>MsgCanceled</code> then lets the server answer each of
+those requests with “nothing for you” and hand agency back, so the client is
+never stranded in <code>StBusy</code>. The server closes with <code>MsgDone</code>, so termination is
+a two-step handshake rather than a unilateral act by either side.</p>
 <h3 id="state-agencies-4"><a class="header" href="#state-agencies-4">State agencies</a></h3>
 <div class="table-wrapper">
 <table>
@@ -1325,18 +1331,73 @@ than a unilateral act by either side.</p>
 </tbody>
 </table>
 </div>
-<h2 id="identifying-announcements"><a class="header" href="#identifying-announcements">Identifying announcements</a></h2>
-<p>An <code>announcement</code> is a block header, and it is identified by that header’s
-hash: votes for the announced EB sign it (see
-<a href="#leios-key-registration-and-committee-selection">Leios committee</a>), and two different
-headers of one block producer for the same slot are an equivocation, for which
-honest nodes do not vote.</p>
-<p>This requires the header hash to change only when the block producer signs
-something else. Were it to depend on the encoding, any relay could re-encode an
-honest announcement, making it look equivocated or splitting its votes across
-the copies. The
-<a href="#changed-dijkstra-header-hash">Dijkstra header hash</a>
-provides this.</p>
+<h2 id="protocol-rules"><a class="header" href="#protocol-rules">Protocol rules</a></h2>
+<p>Each rule below describes something an honest node never does. A node that
+finds its peer breaking one disconnects from it. Without these rules, a peer
+could send arbitrarily many bogus messages, each of which the node would have
+to process, and might relay. Where a rule depends on the wall clock, its bound
+is wider than what an honest node sends by enough to absorb clock skew and
+transmission time, so that an honest peer is never disconnected.</p>
+<p>The rules are judged per peer: whether a peer sent something before depends
+only on what that peer sent, not on what the node received from other peers.</p>
+<h3 id="requests-and-termination"><a class="header" href="#requests-and-termination">Requests and termination</a></h3>
+<ul>
+<li>A client has at most 1000 <code>MsgLeiosNotificationRequestNext</code> outstanding. A
+server disconnects a client that sends more.</li>
+<li>A server sends <code>MsgCanceled</code> only in reply to the requests that were
+outstanding when the client sent <code>MsgQuit</code>.</li>
+</ul>
+<h3 id="announcements"><a class="header" href="#announcements">Announcements</a></h3>
+<p>The announcement in <code>MsgLeiosBlockAnnouncement</code> is an RB header. A client
+disconnects its peer if the announcement</p>
+<ul>
+<li>does not announce an EB;</li>
+<li>is one the peer has announced before, or the third of its election, i.e. of
+the slot and the pool that issued it – a second one exposes an equivocation,
+which honest nodes relay, and a third one adds nothing;</li>
+<li>fails protocol-level header validation out of the context of a chain: the
+election proof, the KES signature and the header’s size, but not that its
+operational certificate counter is at most one more than the last one seen,
+which only a chain can tell;</li>
+<li>is in a slot outside the forecast range of the client’s immutable tip, or
+before it;</li>
+<li>is from the future, by more than the clock skew a node tolerates, as
+ChainSync judges a header. One from the near future is delayed until its slot
+begins;</li>
+<li>arrives more than 10 minutes after its slot began. A node relays an
+announcement only until 5 minutes after its slot began.</li>
+</ul>
+<h3 id="offers"><a class="header" href="#offers">Offers</a></h3>
+<p>A client disconnects its peer if a <code>MsgLeiosBlockOffer</code> or
+<code>MsgLeiosBlockTxsOffer</code></p>
+<ul>
+<li>offers an EB that the peer has not announced to it;</li>
+<li>is the peer’s second offer of the same kind for that EB;</li>
+<li>is for a slot before the client’s immutable tip;</li>
+<li>for <code>MsgLeiosBlockOffer</code>, claims a size of zero, or more than the ledger
+allows an EB to have in that slot.</li>
+</ul>
+<h3 id="votes"><a class="header" href="#votes">Votes</a></h3>
+<p>A client disconnects its peer if a vote in <code>MsgLeiosVotes</code></p>
+<ul>
+<li>is for an announcing RB that the peer has not announced to it, which also
+rules out a vote in a slot without Leios;</li>
+<li>is the peer’s second vote of the same seat in the same slot;</li>
+<li>arrives before its voting period begins, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord">3</span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">hdr</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> after its slot
+began, by more than the clock skew a node tolerates;</li>
+<li>arrives after its deadline, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord">3</span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">hdr</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">vote</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">diff</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>
+after its slot began, by more than a grace of 60 seconds, or is in a slot
+before the client’s immutable tip;</li>
+<li>is for a seat that holds no key in its election’s committee, or its signature
+does not verify under that key. A node need only verify a vote of a seat it
+has no vote of yet, as it relays only the first valid vote of a seat in a
+slot; see
+<a href="#relaying-leios-announcements-and-votes">Relaying Leios announcements and votes</a>.</li>
+</ul>
+<p>A vote that arrives early, but within the clock skew, is valid, and a node
+relays it once its voting period has begun by its own clock. A vote that
+arrives after its deadline, but within the grace, is valid too, but too late
+to relay or count.</p>
 <h2 id="codecs-3"><a class="header" href="#codecs-3">Codecs</a></h2>
 <p>The messages depicted in the state machine follow this CDDL specification:</p>
 <pre><code class="language-cddl">;; messages.cddl
@@ -1385,7 +1446,7 @@ vote =
 <p>See <a href="https://github.com/cardano-foundation/CIPs/tree/master/CIP-0164#leios-mini-protocols">CIP-0164</a>
 for the rationale behind these messages.</p>
 </blockquote>
-<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
+<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "consensus/leios-relaying.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
 <div style="break-before: page; page-break-before: always;"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
 <div class="leios-banner">
 <p>This page describes <strong>proposed</strong> changes that are not yet part of the Cardano
@@ -1447,8 +1508,8 @@ the data.</p>
 <tr><td style="text-align: left">StIdle</td><td style="text-align: left">MsgDone</td><td></td><td style="text-align: left">End</td></tr>
 <tr><td style="text-align: left">StIdle</td><td style="text-align: left">MsgLeiosBlockRequest</td><td><code>point</code></td><td style="text-align: left">StBlock</td></tr>
 <tr><td style="text-align: left">StBlock</td><td style="text-align: left">MsgLeiosBlock</td><td><code>endorser_block</code></td><td style="text-align: left">StIdle</td></tr>
-<tr><td style="text-align: left">StIdle</td><td style="text-align: left">MsgLeiosBlockTxsRequest</td><td><code>point</code>, <code>bitmaps</code></td><td style="text-align: left">StBlockTxs</td></tr>
-<tr><td style="text-align: left">StBlockTxs</td><td style="text-align: left">MsgLeiosBlockTxs</td><td><code>tx_list</code></td><td style="text-align: left">StIdle</td></tr>
+<tr><td style="text-align: left">StIdle</td><td style="text-align: left">MsgLeiosBlockTxsRequest</td><td><code>point</code>, <code>txs_bitmap</code></td><td style="text-align: left">StBlockTxs</td></tr>
+<tr><td style="text-align: left">StBlockTxs</td><td style="text-align: left">MsgLeiosBlockTxs</td><td><code>txs</code></td><td style="text-align: left">StIdle</td></tr>
 </tbody>
 </table>
 </div>
@@ -1470,8 +1531,9 @@ leiosFetchMessage
 msgDone                 = [0]
 msgLeiosBlockRequest    = [1, point]
 msgLeiosBlock           = [2, endorser_block]
-msgLeiosBlockTxsRequest = [3, point, bitmaps]
-msgLeiosBlockTxs        = [4, tx_list]
+
+msgLeiosBlockTxsRequest = [3, point, txs_bitmap] ; 'txs_bitmap' MUST name at least one transaction offset, and only offsets that the endorser block ('point') has.
+msgLeiosBlockTxs        = [4, txs] ; 'txs' MUST include exactly the transactions requested with 'msgLeiosBlockTxsRequest', in the order requested.
 
 point = [base.slotno, eb_hash]
 eb_hash = base.hash
@@ -1483,10 +1545,30 @@ eb_hash = base.hash
 ; blocks are not allowed to be used across era boundaries.
 endorser_block = #6.24(bytes .cbor dijkstra.eb_references)
 
-; Inspired by roaring bitmaps: 64-tx window index to 64-bit presence bitmaps
-bitmaps = { * uint .size 2 =&gt; uint .size 8 }
+; Chunked sparse bitmap: Chunk index to that chunk's presence bitmap, one
+; bit per tx, the most significant bit naming the chunk's first tx. Every
+; chunk is exactly 8 bytes (64 bits), as CIP-0164 specifies.
+;
+; The bitmap's total width is 17152 bits, which is 17142 (maxTxsPerEndorserBlock)
+; rounded up to a multiple of 64.
+; There MUST be at least one and at most 268 chunks.
+;
+; Chunk indices MUST be:
+; 1. strictly ascending (so also without duplicates),
+; 2. in range from [0,267] (first 0, last 267, inclusive).
+;
+; Chunk bitmaps MUST be non-zero (must name an index).
+;
+; Examples:
+; 1. First chunk naming first 3 transactions [0,2] = 0xe0_00_00_00_00_00_00_00 (0xe0 = 0b1110_0000)
+; 2. Last chunk (267) naming all 54 of its valid txs [17088,17141] = 0xff_ff_ff_ff_ff_ff_fc_00 (0xfc = 0b1111_1100)
+txs_bitmap = { + uint .size 2 =&gt; bytes .size 8 }
 
-tx_list = [ *tx ]
+; Non-empty list of transactions.
+;
+; The number of entries MUST be less than or equal to 17142 (maxTxsPerEndorserBlock).
+; All requested transactions MUST be listed in the order they were requested.
+txs = [ +tx ]
 
 ; Endorsed transactions as CBOR-in-CBOR to indicate that neither fetch clients
 ; nor servers will decode this. However, consensus components like leios voting
@@ -1499,16 +1581,13 @@ tx = #6.24(bytes .cbor dijkstra.block_transaction)
 </code></pre>
 <blockquote class="blockquote-tag blockquote-tag-note">
 <p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p>
-<p>The <code>endorser_block</code> and <code>bitmaps</code> types remain underspecified
-pending further protocol design, including whether <code>tx_list</code> is
-length-definite, and the bitmap-based transaction request
-(<code>MsgLeiosBlockTxsRequest</code>) may yet change as the roaring bitmap encoding is
-still under discussion.</p>
+<p>See <a href="https://github.com/cardano-foundation/CIPs/tree/master/CIP-0164#leios-mini-protocols">CIP-0164</a>
+for the rationale behind these messages.</p>
 <p>Catch-up oriented batch requests were once expected here
 (<code>MsgLeiosBlockRangeRequest</code> and its replies). They were never implemented
 and are no longer planned, so they are not specified.</p>
 </blockquote>
-<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
+<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "consensus/leios-relaying.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
 <div style="break-before: page; page-break-before: always;"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
 <h1 id="consensus"><a class="header" href="#consensus">Consensus</a></h1>
 <blockquote class="blockquote-tag blockquote-tag-warning">
@@ -1738,7 +1817,7 @@ near future.</p>
 <li><a href="https://ouroboros-consensus.cardano.intersectmbo.org/pdfs/report.pdf">Technical report: Cardano Consensus and Storage Layer</a>: Documentation of the Haskell implementation of consensus components</li>
 <li><a href="https://ouroboros-consensus.cardano.intersectmbo.org">Website: ouroboros-consensus</a>: Collection of developer articles on the Haskell implementation of consensus components</li>
 </ul>
-<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
+<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "consensus/leios-relaying.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
 <div style="break-before: page; page-break-before: always;"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
 <h1 id="chain-validity"><a class="header" href="#chain-validity">Chain validity</a></h1>
 <p>A chain of blocks has to be valid in order to be considered for adoption. In
@@ -1873,7 +1952,7 @@ validly extend a single chain.</p>
 <p>This can be leveraged to skip such checks when replaying a chain that has
 already been validated, for example when restarting a node and having to replay
 the chain from scratch.</p>
-<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
+<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "consensus/leios-relaying.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
 <div style="break-before: page; page-break-before: always;"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
 <h1 id="chain-selection"><a class="header" href="#chain-selection">Chain selection</a></h1>
 <p><em>Chain selection</em> is the mechanism, specified in the Protocol associated to the
@@ -2109,7 +2188,7 @@ were implemented on top of the Genesis specification:</p>
 <p>Once the node finishes syncing with the network, this rule gracefully converges
 into the usual length-based comparison used in Praos, so the node can safely
 switch to running only Ouroboros Praos.</p>
-<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
+<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "consensus/leios-relaying.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
 <div style="break-before: page; page-break-before: always;"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
 <h1 id="forging-new-blocks"><a class="header" href="#forging-new-blocks">Forging new blocks</a></h1>
 <p>Forging new blocks is the process of packing data that has not yet been included
@@ -2186,7 +2265,7 @@ parties.</li>
 advance, the stability periods, the parts of the epoch, which distribution is
 used (2 epochs ago?)</p>
 </blockquote>
-<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
+<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "consensus/leios-relaying.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
 <div style="break-before: page; page-break-before: always;"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
 <h1 id="multi-era-considerations"><a class="header" href="#multi-era-considerations">Multi-era considerations</a></h1>
 <p>With the blockchain network evolving, the block format and ledger
@@ -2274,7 +2353,7 @@ and evolve.</p>
 implementors need to take into account:</p>
 <h2 id="time"><a class="header" href="#time">Time</a></h2>
 <h2 id="forecast-range-1"><a class="header" href="#forecast-range-1">Forecast range</a></h2>
-<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
+<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "consensus/leios-relaying.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
 <div style="break-before: page; page-break-before: always;"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
 <div class="leios-banner">
 <p>This page describes <strong>proposed</strong> changes that are not yet part of the Cardano
@@ -2316,7 +2395,12 @@ of any particular implementation, so that all nodes agree.</p>
 <p>A stake pool advertises the BLS key it will vote with by including an optional
 <code>bls_key</code> in its stake-pool registration certificate (a ledger, Dijkstra-era
 structure — see <a href="ledger/eras/dijkstra.cddl"><code>dijkstra.cddl</code></a>):</p>
-<pre><code class="language-cddl">; Pool parameters for stake pool registration
+<pre><code class="language-cddl">
+pool_keyhash = hash28
+
+pool_registration_cert = (3, pool_params)
+
+; Pool parameters for stake pool registration
 pool_params =
   (   operator       : pool_keyhash
   ,   vrf_keyhash    : vrf_keyhash
@@ -2329,11 +2413,6 @@ pool_params =
   ,   relays         : [* relay]
   ,   pool_metadata  : pool_metadata/ nil
   )
-
-vrf_keyhash = hash32
-
-; BLS key
-bls_key = [bls_pubkey : bytes .size 96, bls_possession_proof : bytes .size 48]
 </code></pre>
 <ul>
 <li>The key pair is <strong>BLS12-381</strong> in the <em>minimal-signature-size</em> configuration:
@@ -2417,12 +2496,12 @@ offline, keyless, or too slow to vote.</p>
 <p>A <a href="ledger/eras/dijkstra.cddl">block body</a> may carry a <code>leios_certificate</code>
 attesting the EB announced by (a recent) block header. The certificate records
 <em>which</em> committee seats voted and an aggregate of their signatures:</p>
-<pre><code class="language-cddl">leios_certificate =
-  [ signers   : bytes .size (0 .. 8192) ;bitfield with up to 65536 entries
-  , signature : leios_signature
-  ]
+<pre><code class="language-cddl">  )
 
-leios_signature = bytes .size 48
+starting_account_balance_intervals =
+  {+ reward_account =&gt; account_balance_interval}
+
+leios_certificate =
 </code></pre>
 <ul>
 <li><code>signers</code> is a <strong>bitfield</strong> over seat indices: bit <code>i</code> set means the committee
@@ -2491,7 +2570,139 @@ bodies are announced and fetched between peers, and the <code>vote</code> struct
 <li><a href="https://github.com/cardano-foundation/CIPs/tree/master/CIP-0164">Leios (CIP-0164)</a>
 — the protocol design and the rationale for stake-based committee selection.</li>
 </ul>
-<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
+<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "consensus/leios-relaying.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
+<div style="break-before: page; page-break-before: always;"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
+<div class="leios-banner">
+<p>This page describes <strong>proposed</strong> changes that are not yet part of the Cardano
+mainnet. They are specified as part of
+<a href="https://github.com/cardano-foundation/CIPs/pull/1167">Leios (CIP-0164)</a>, an
+extension to the Ouroboros consensus protocol aimed at significantly increasing
+transaction throughput. Details are subject to change.</p>
+</div>
+
+<h1 id="relaying-leios-announcements-and-votes"><a class="header" href="#relaying-leios-announcements-and-votes">Relaying Leios announcements and votes</a></h1>
+<p>Leios adds two kinds of information that every node must pass on to its peers
+promptly: <strong>announcements</strong> of endorser blocks (EBs), and <strong>votes</strong> for them.
+Both travel in <a href="network/node-to-node/leios-notify/README.html">LeiosNotify</a>,
+which each node runs with each of its peers, so that whatever reaches one honest
+node reaches all of them. This page specifies which announcements and votes a
+node relays, and for how long. The rules a node holds its upstream peers to are
+on the LeiosNotify page; this page is about what a node sends, which must never
+break them.</p>
+<ul>
+<li><a href="#timeline-of-an-election">Timeline of an election</a></li>
+<li><a href="#relaying-announcements">Relaying announcements</a></li>
+<li><a href="#relaying-votes">Relaying votes</a>
+<ul>
+<li><a href="#why-votes-stop-at-their-deadline">Why votes stop at their deadline</a></li>
+</ul>
+</li>
+<li><a href="#related-specifications-1">Related specifications</a></li>
+</ul>
+<h2 id="timeline-of-an-election"><a class="header" href="#timeline-of-an-election">Timeline of an election</a></h2>
+<p>A ranking block (RB) announces an EB in its header. Each block producer elected
+in a slot holds an <strong>election</strong>, identified by the slot and the pool, and an
+honest one announces one EB in it. Let <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7651em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> be the wall-clock onset of the
+slot. With the protocol parameters <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">hdr</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">vote</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> and
+<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">diff</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">From</th><th style="text-align: left">Until</th><th style="text-align: left">What happens</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7651em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></td><td style="text-align: left"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7651em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord">3</span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">hdr</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></td><td style="text-align: left">Announcements diffuse, and so do any equivocations.</td></tr>
+<tr><td style="text-align: left"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7651em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord">3</span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">hdr</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></td><td style="text-align: left"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7651em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord">3</span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">hdr</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">vote</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></td><td style="text-align: left">Committee members vote, and the votes diffuse.</td></tr>
+<tr><td style="text-align: left"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7651em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord">3</span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">hdr</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">vote</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></td><td style="text-align: left"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7651em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord">3</span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">hdr</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">vote</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">diff</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></td><td style="text-align: left">Nobody votes any more, but the votes keep diffusing.</td></tr>
+</tbody>
+</table>
+</div>
+<p>The end of the last period,
+<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7651em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord">3</span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">hdr</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">vote</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">diff</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>, is the <strong>deadline</strong> of
+the election’s votes.</p>
+<p>A node relays an announcement before any vote or offer for it, to every peer.
+A peer can then tell a vote or offer for an announcement it never received,
+which no honest node sends, from one it merely has not received yet.</p>
+<h2 id="relaying-announcements"><a class="header" href="#relaying-announcements">Relaying announcements</a></h2>
+<p>An announcement is the header of the RB. It diffuses through LeiosNotify
+independently of ChainSync and of chain selection: a node relays an
+announcement whether or not it adopts the RB, as it may never adopt it, while
+the votes depend on everyone learning about it within <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord">3</span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">hdr</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>.</p>
+<p>A node relays an announcement, from whichever peer or of whichever block it
+forged, if</p>
+<ul>
+<li>the header is valid out of the context of a chain: its election proof, its
+KES signature and its size. Whether its operational certificate counter is
+at most one more than the last one is left out, as only a chain can tell;</li>
+<li>it is not signed under an operational certificate that the ledger state at
+the node’s immutable tip shows was superseded;</li>
+<li>it is the first or the second announcement of its election that the node
+has. A second one is an equivocation, which voters must learn of, so that
+they do not vote in that election. A node never relays a third announcement
+of an election, nor one announcement twice;</li>
+<li>its slot has begun by the node’s own clock, and began at most 5 minutes ago.</li>
+</ul>
+<p>A node sends a downstream peer the two announcements of an election in the
+order it relayed them, so the peer never receives an equivocation without the
+announcement it equivocates.</p>
+<p>A node may receive an announcement from the near future, from a peer whose
+clock is ahead, and accept it if it is early by no more than the clock skew it
+tolerates. It relays it only once its slot has begun by its own clock, as
+ChainSync does for a header from the near future, since a downstream peer whose
+clock is behind would otherwise judge it too early.</p>
+<h2 id="relaying-votes"><a class="header" href="#relaying-votes">Relaying votes</a></h2>
+<p>A Leios vote is only ever used for one thing: together with enough other votes
+for the same announcement, it forms the
+<a href="#leios-certificates">certificate</a> that the next RB may
+include. Each node relays the votes it receives, so that each vote reaches the
+next block producer, whoever that is.</p>
+<p>A node relays a vote, from whichever peer or of its own, if</p>
+<ul>
+<li>it has relayed the announcement the vote is for, that is the RB header whose
+hash the vote signs;</li>
+<li>it is the first valid vote of its seat in that slot that the node has. An
+honest seat votes at most once per slot, as at most one announcement of a
+slot can be at the tip of its selection. A seat that votes twice, for
+instance for both announcements of an equivocating election, gets only its
+first vote relayed;</li>
+<li>its seat holds a key in the election’s <a href="#leios-key-registration-and-committee-selection">committee</a>, and
+its signature verifies under that key. A node does not relay a vote it has
+not verified, so a peer that sends an invalid vote is dishonest;</li>
+<li>its voting period has begun by the node’s own clock, and the node has the
+vote, verified, by its deadline.</li>
+</ul>
+<p>As a vote is only worth relaying as its seat’s first, a node need only verify a
+vote of a seat it has no vote of yet. Verifying a BLS signature is by far the
+most expensive step, so copies of a known vote, which a node receives from each
+of its upstream peers, cost it only their bytes.</p>
+<p>Votes that arrive early, within the clock skew the node tolerates, are held
+until their voting period begins, as announcements are, so a peer whose clock
+is ahead holds up its own votes no more than its own announcements.</p>
+<h3 id="why-votes-stop-at-their-deadline"><a class="header" href="#why-votes-stop-at-their-deadline">Why votes stop at their deadline</a></h3>
+<p>The earliest RB that can include a certificate is the first one at or after
+the deadline, and the protocol parameters must leave enough time for votes to
+diffuse and be aggregated by then. A vote that arrives later shows they did not.</p>
+<p>Such a vote could still complete a certificate for an RB that happens to be
+issued later, and so certify an EB that otherwise would not be. But the
+security of Leios relies on a certified EB having diffused by the end of
+<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">diff</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>, and a quorum that is late is no evidence of that. So a node
+deliberately gives up that throughput rather than endanger safety: it neither
+relays nor counts towards a certificate a vote it has only after its deadline.</p>
+<p>So an announcement reaches its quorum by the deadline or never, and a node can
+forget the votes of an election at its deadline. It never needs more than one
+vote per committee seat for each of the few elections whose votes are still
+diffusing. A block producer that aggregates a certificate by the deadline keeps
+it until the announcing RB is immutable, as the RB that includes the
+certificate may well be issued after the deadline.</p>
+<h2 id="related-specifications-1"><a class="header" href="#related-specifications-1">Related specifications</a></h2>
+<ul>
+<li><a href="network/node-to-node/leios-notify/README.html">LeiosNotify</a> — the messages
+that carry announcements and votes, and the rules a node holds its upstream
+peers to.</li>
+<li><a href="#leios-key-registration-and-committee-selection">Leios key registration and committee selection</a> — the
+committee that votes, what a vote signs, and the certificate votes form.</li>
+</ul>
+<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "consensus/leios-relaying.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
 <div style="break-before: page; page-break-before: always;"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
 <h1 id="storage"><a class="header" href="#storage">Storage</a></h1>
 <blockquote class="blockquote-tag blockquote-tag-warning">
@@ -2574,7 +2785,7 @@ best selection).</p>
 <li><a href="https://ouroboros-consensus.cardano.intersectmbo.org/pdfs/report.pdf">Technical report: Cardano Consensus and Storage Layer</a>: Documentation of the Haskell implementation of consensus components</li>
 <li><a href="https://ouroboros-consensus.cardano.intersectmbo.org">Website: ouroboros-consensus</a>: Collection of developer articles on the Haskell implementation of consensus components</li>
 </ul>
-<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
+<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "consensus/leios-relaying.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
 <div style="break-before: page; page-break-before: always;"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
 <h1 id="cardano-nodes-chaindb"><a class="header" href="#cardano-nodes-chaindb"><code>cardano-node</code>’s ChainDB</a></h1>
 <p>In the Haskell reference implementation, the Storage layer manages a <code>ChainDB</code>,
@@ -2687,7 +2898,7 @@ checking consistency and detect hardware corruptions.</p>
 <p>Conversion among backends is also provided by <a href="https://github.com/IntersectMBO/ouroboros-consensus/tree/main/ouroboros-consensus-cardano/app/snapshot-converter.hs">the
 <code>snapshot-converter</code>
 tool</a>.</p>
-<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
+<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "consensus/leios-relaying.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
 <div style="break-before: page; page-break-before: always;"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
 <h1 id="mempool"><a class="header" href="#mempool">Mempool</a></h1>
 <blockquote class="blockquote-tag blockquote-tag-warning">
@@ -2841,7 +3052,7 @@ transactions.</p>
 <ul>
 <li><a href="https://ouroboros-consensus.cardano.intersectmbo.org/pdfs/report.pdf">Technical report: Cardano Consensus and Storage Layer</a>: Documentation of the Haskell implementation of consensus components</li>
 </ul>
-<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
+<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "consensus/leios-relaying.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
 <div style="break-before: page; page-break-before: always;"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
 <h1 id="ledger-1"><a class="header" href="#ledger-1">Ledger</a></h1>
 <blockquote class="blockquote-tag blockquote-tag-warning">
@@ -2886,7 +3097,7 @@ and also the ledger implementations against each other is crucial. For this
 purpose, a conformance test suite with <a href="https://github.com/cardano-scaling/cardano-blueprint/tree/main/src/ledger/conformance-test-vectors">implementation-independent test
 vectors</a>
 can be used.</p>
-<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
+<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "consensus/leios-relaying.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
 <div style="break-before: page; page-break-before: always;"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
 <h1 id="ledger-blocks"><a class="header" href="#ledger-blocks">Ledger: Blocks</a></h1>
 <p>Blocks are a fundamental component of all blockchains and represent one of two
@@ -2927,7 +3138,12 @@ the ledger processing.</p>
 <code>eb_references_announcement</code> field. A <code>block_body_contains_leios_cert</code> flag
 tells whether the body certifies an EB instead of carrying transactions (see
 <a href="#changed-dijkstra-block">below</a>).</p>
-<pre><code class="language-cddl">header_body =
+<pre><code class="language-cddl">; This is one byte more than the size the transaction fee is based on.
+eb_references = nonempty_omap&lt;hash32, uint .size 4&gt;
+
+header = [header_body, body_signature : kes_signature]
+
+header_body =
   [ block_number                   : block_number
   , slot                           : slot
   , prev_hash                      : hash32/ nil
@@ -2936,16 +3152,11 @@ tells whether the body certifies an EB instead of carrying transactions (see
   , vrf_result                     : vrf_cert
   , block_body_size                : uint .size 4
   , block_body_hash                : hash32                           ; merkle triple root
-  , operational_cert
-  , header_version_info
-  , block_body_contains_leios_cert : bool
-  , eb_references_announcement     : eb_references_announcement/ nil
-  ]
 </code></pre>
 <p>with</p>
-<pre><code class="language-cddl">eb_references_announcement =
-  [ eb_hash : hash32
-  , eb_size : uint .size 4 ; size of the EB references
+<pre><code class="language-cddl">header_version_info =
+  [ highest_supported_major_version : uint .size 4
+  , self_reported_software_tag : uint .size 4
   ]
 </code></pre>
 </div>
@@ -3017,23 +3228,23 @@ header and contains a <code>leios_certificate</code> instead of transactions in 
 How the committee behind such a certificate is derived, and how the certificate
 is verified against it, is described under
 <a href="#leios-key-registration-and-committee-selection">Leios key registration and committee selection</a>.</p>
-<pre><code class="language-cddl">block_body =
-  [ transactions      : [* block_transaction]
-  , leios_certificate : leios_certificate/ nil
-  , peras_certificate : peras_certificate/ nil
-  ]
-</code></pre>
-<p>with</p>
-<pre><code class="language-cddl">leios_certificate =
-  [ signers   : bytes .size (0 .. 8192) ;bitfield with up to 65536 entries
-  , signature : leios_signature
+<pre><code class="language-cddl">eb_references_announcement =
+  [ eb_hash : hash32
+  , eb_size : uint .size 4 ; size of the EB references
   ]
 
-leios_signature = bytes .size 48
+</code></pre>
+<p>with</p>
+<pre><code class="language-cddl">  )
+
+starting_account_balance_intervals =
+  {+ reward_account =&gt; account_balance_interval}
+
+leios_certificate =
 </code></pre>
 </div>
 
-<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
+<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "consensus/leios-relaying.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
 <div style="break-before: page; page-break-before: always;"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
 <h1 id="determinism"><a class="header" href="#determinism">Determinism</a></h1>
 <p>An important principle that occurs in a few places throughout the Cardano ledger
@@ -3069,7 +3280,7 @@ exist.</li>
 <p>To take advantage of these properties, ledger implementers must distinguish
 between these checks in the ledger in such a way as to allow transactions to be
 (re-)processed without repeating expensive computation.</p>
-<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
+<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "consensus/leios-relaying.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
 <div style="break-before: page; page-break-before: always;"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
 <h1 id="the-ledger-state-transition"><a class="header" href="#the-ledger-state-transition">The ledger state transition</a></h1>
 <p>The ledger can be fundamentally seen as a state transition function. Given a
@@ -3120,7 +3331,7 @@ the network. Consequently, the full function is defined in the ledger specs -
 formal or semi-formal expressions of the computation to be performed. More
 detail on how to read the specs is detailed in
 <a href="#how-to-read-the-ledger-specs">How to read the ledger specs</a></p>
-<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
+<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "consensus/leios-relaying.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
 <div style="break-before: page; page-break-before: always;"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
 <h1 id="block-validity"><a class="header" href="#block-validity">Block Validity</a></h1>
 <blockquote>
@@ -3213,7 +3424,7 @@ here and only apply the transition.</li>
 </ol>
 <p>Node developers should bear these scenarios in mind when considering how to
 structure their node transition function.</p>
-<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
+<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "consensus/leios-relaying.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
 <hr>
 <ol class="footnote-definition">
 <li id="footnote-1">
@@ -3234,7 +3445,7 @@ script. <a href="#fr-1-1">↩</a></p>
 <blockquote>
 <p>TODO This section is a stub</p>
 </blockquote>
-<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
+<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "consensus/leios-relaying.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
 <div style="break-before: page; page-break-before: always;"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
 <h1 id="transaction-fee"><a class="header" href="#transaction-fee">Transaction fee</a></h1>
 <blockquote class="blockquote-tag blockquote-tag-warning">
@@ -3333,7 +3544,7 @@ TODO: Explain protocol parameters somewhere</p>
 </ul>
 <p>Thus, the total minimum fee is <code>578786</code> lovelace.</p>
 <p>Note that historically calculating this has been pretty opaque, and so many people have resorted to slightly padding the minimum fee, and I believe this is why the on-chain minimum fee (which is declared in the transaction body) is <code>601677</code> lovelace.</p>
-<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
+<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "consensus/leios-relaying.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
 <div style="break-before: page; page-break-before: always;"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
 <h1 id="ledger-block-validation"><a class="header" href="#ledger-block-validation">Ledger: Block Validation</a></h1>
 <p>Block validation is the process of applying a set of ledger rules to a candidate block before adding it to the blockchain and updating the state of the ledger.
@@ -3678,7 +3889,7 @@ EUC[EraRule UTXOW Conway]
             ABBT --&gt; BBodyState[(BbodyState @era ls')]
 </pre>
 
-<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
+<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "consensus/leios-relaying.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
 <div style="break-before: page; page-break-before: always;"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
 <h1 id="plutus"><a class="header" href="#plutus">Plutus</a></h1>
 <p>Plutus is Cardano’s on-chain smart contract platform.
@@ -3710,7 +3921,7 @@ You can find the Haddock <a href="https://plutus.cardano.intersectmbo.org/haddoc
 <p><a href="https://en.wikipedia.org/wiki/CEK_Machine">CEK machine Wikipedia page</a>.</p>
 </li>
 </ul>
-<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
+<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "consensus/leios-relaying.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
 <div style="break-before: page; page-break-before: always;"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
 <h1 id="syntax"><a class="header" href="#syntax">Syntax</a></h1>
 <p>The following listing shows the concrete syntax of Plutus.
@@ -3752,7 +3963,7 @@ De Bruijn indices are used in serialized scripts.
 It therefore makes the most sense for a CEK machine implementation to use de Bruijn indices.</p>
 <p>When using de Bruijn indices, the binder <code>𝑥</code> in <code>(lam 𝑥 𝑀)</code> is irrelevant, and any number can be used.
 0 is a good choice since it is not a valid de Bruijn index.</p>
-<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
+<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "consensus/leios-relaying.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
 <div style="break-before: page; page-break-before: always;"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
 <h1 id="built-in-types-and-functions"><a class="header" href="#built-in-types-and-functions">Built-in Types and Functions</a></h1>
 <h2 id="built-in-types"><a class="header" href="#built-in-types">Built-in Types</a></h2>
@@ -3863,7 +4074,7 @@ Moreover, not all built-in functions are available in every Plutus ledger langua
 Scripts using an unavailable built-in function will be rejected by the Cardano node.
 More details will be provided in Script Deserialization and Execution.</p>
 <p>For the full list of UPLC built-in functions, their signatures, semantics, and supported Plutus ledger language versions and protocol versions, refer to the <a href="https://plutus.cardano.intersectmbo.org/resources/plutus-core-spec.pdf">Plutus Core Spec</a>, Section 4.3 (Built-in types and functions).</p>
-<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
+<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "consensus/leios-relaying.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
 <div style="break-before: page; page-break-before: always;"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
 <h1 id="the-cek-machine"><a class="header" href="#the-cek-machine">The CEK Machine</a></h1>
 <p>This page presents the operational semantics of the Plutus language using an abstract machine - a <a href="https://en.wikipedia.org/wiki/CEK_Machine">CEK machine</a>.
@@ -4002,7 +4213,7 @@ In this case the <code>force</code> makes the builtin application saturated, so 
 In this case, all arguments have been evaluated, so the machine pops the frame and returns a <code>constr</code> value.</p>
 <p><a id="25" href="#25"><strong>25.</strong></a> If the returned value is a constructor application with index <code>𝑖</code>, and the top stack frame is a <code>case</code> frame, the machine will evaluate the <code>𝑖</code>th branch - <code>𝑀𝑖</code> - applied to arguments <code>𝑉ₘ … 𝑉₁</code> (it is important to note that arguments under <code>constr</code> are reversed when passing to a <code>case</code> branch - this is done for performance reasons).
 To do so, it pops the frame, and pushes <code>m</code> frames, each representing an application, with the top frame corresponding to <code>𝑉ₘ</code> (the first argument).</p>
-<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
+<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "consensus/leios-relaying.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
 <div style="break-before: page; page-break-before: always;"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
 <h1 id="serialization"><a class="header" href="#serialization">Serialization</a></h1>
 <h2 id="serializing-data-objects-using-the-cbor-format"><a class="header" href="#serializing-data-objects-using-the-cbor-format">Serializing Data Objects Using the CBOR Format</a></h2>
@@ -4028,7 +4239,7 @@ The serialization method used by the Haskell node is described in the Plutus Cor
 <p>The <code>flat</code>-serialized script is then serialized into CBOR, based on which script hashes are calculated.</p>
 <p>All Cardano node implementations must agree on how Plutus scripts are serialized.
 The serialization method used by the Haskell node is described in the Plutus Core script, Appendix C.</p>
-<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
+<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "consensus/leios-relaying.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
 <div style="break-before: page; page-break-before: always;"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
 <h1 id="client-interfaces"><a class="header" href="#client-interfaces">Client interfaces</a></h1>
 <p>Node implementations may offer interfaces to clients for submitting new data to
@@ -4071,7 +4282,7 @@ with other UTxO-based blockchains.</li>
 <p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p>
 <p>Please help us keep this list up-to-date by <a href="https://github.com/cardano-scaling/cardano-blueprint/edit/main/src/client/README.md">suggesting an edit</a>.</p>
 </blockquote>
-<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
+<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "consensus/leios-relaying.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
 <div style="break-before: page; page-break-before: always;"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
 <h1 id="node-to-client-ntc"><a class="header" href="#node-to-client-ntc">Node-To-Client (NTC)</a></h1>
 <p><code>cardano-node</code> implements a set of mini-protocols that follow rules very similar
@@ -4089,7 +4300,7 @@ client/server APIs.</p>
 <li><a href="#node-to-client-ntc">TxMonitor</a>: to monitor the status of transactions,</li>
 <li><a href="#node-to-client-ntc">LocalChainSync</a>: to retrieve chains of blocks from the node.</li>
 </ul>
-<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
+<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "consensus/leios-relaying.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
 <div style="break-before: page; page-break-before: always;"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
 <h1 id="localstatequery"><a class="header" href="#localstatequery">LocalStateQuery</a></h1>
 <blockquote>
@@ -4195,7 +4406,7 @@ timeOfDayPico = bigint
 <p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>Warning</p>
 <p>TODO: Era-specific query with an involved answer</p>
 </blockquote>
-<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
+<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "consensus/leios-relaying.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
 <hr>
 <ol class="footnote-definition">
 <li id="footnote-1-1">
@@ -4206,7 +4417,7 @@ timeOfDayPico = bigint
 <h1 id="utxo-rpc"><a class="header" href="#utxo-rpc">UTxO-RPC</a></h1>
 <p>A gRPC interface for UTxO Blockchains that is implemented by a few Cardano components.</p>
 <p>See the official website <a href="https://utxorpc.org/">utxorpc.org</a> for a full introduction and documentation.</p>
-<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
+<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "consensus/leios-relaying.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
 <div style="break-before: page; page-break-before: always;"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
 <h1 id="codec-basics"><a class="header" href="#codec-basics">Codec basics</a></h1>
 <p>Common encoding format and binary interface description used across blueprints.</p>
@@ -4257,6 +4468,7 @@ relativeTime = int
 
 ;; Base word types
 word8  = uint .size 1
+word16 = uint .size 2 ; until https://github.com/IntersectMBO/ouroboros-consensus/pull/2573
 word32 = uint .size 4
 word64 = uint .size 8
 </code></pre>
@@ -4297,7 +4509,7 @@ in qualified by the era name. We will usually import the Ledger CDDLs as:</p>
 ;# include babbage as babbage
 ;# include conway as conway
 </code></pre>
-<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
+<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "consensus/leios-relaying.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
 <div style="break-before: page; page-break-before: always;"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
 <h1 id="styleguide"><a class="header" href="#styleguide">Styleguide</a></h1>
 <blockquote class="blockquote-tag blockquote-tag-note">
@@ -4507,7 +4719,7 @@ after a sync - they silently shift.</p>
 <p>Additional information that would complicate the read-flow can be put into footnotes <sup class="footnote-reference" id="fr-example-1"><a href="#footnote-example">1</a></sup>.</p>
 <h2 id="other-stuff"><a class="header" href="#other-stuff">Other stuff</a></h2>
 <p>The footnote should appear below. If not, we need to contribute this to <code>mdbook</code>.</p>
-<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
+<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "consensus/leios-relaying.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
 <hr>
 <ol class="footnote-definition">
 <li id="footnote-example">
@@ -4604,7 +4816,7 @@ run the “Sync CDDLs from same-named upstream branches” workflow by hand.</p>
 <p>Besides the many ways to engage through issues and discussions, we also use text and video channels on the <a href="https://discord.gg/47YkBFaTtT">Cardano Scaling Discord server</a> for informal chats.</p>
 <p>There is a weekly <a href="https://discord.gg/xvmdpdsM?event=1346780137806626816">office hours event</a> to which anyone is welcome and we are looking forward to see you there!</p>
 <p>Last but not least and probably the best way to contribute: Share the love for blueprints! 📘📐💙</p>
-<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
+<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "consensus/leios-relaying.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="logbook"><a href="#logbook" class="header">Logbook</a></h1>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
@@ -4689,7 +4901,7 @@ run the “Sync CDDLs from same-named upstream branches” workflow by hand.</p>
 <li>Socket/plug seems to be CDDL extension point: https://datatracker.ietf.org/doc/html/rfc8610#section-3.9</li>
 <li>There is also <code>generics</code> feature, which seems even more powerful way to parameterize cddl rules</li>
 </ul>
-<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
+<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "consensus/leios-relaying.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="logo"><a href="#logo" class="header">Logo</a></h1>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
@@ -4709,7 +4921,7 @@ run the “Sync CDDLs from same-named upstream branches” workflow by hand.</p>
 <p><img src="logo/logo-dark.svg" alt=""></p>
 <br />
 <p><img src="logo/logo-wordmark-dark.svg" alt=""></p>
-<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
+<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "consensus/leios-relaying.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="license"><a href="#license" class="header">License</a></h1>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
@@ -4905,7 +5117,7 @@ distributed under the License is distributed on an “AS IS” BASIS,
 WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.</p>
-<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
+<script>window.LEIOS_PAGES = {"consensus/chainvalid.html": "modified", "consensus/leios-committee.html": "new", "consensus/leios-relaying.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
 
                     </main>
 
