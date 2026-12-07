@@ -16,7 +16,7 @@ jobs:
       fail-fast: false
       matrix:
         branch:
-          - leios-prototype
+          - main
     steps:
       - name: Checkout ${{ matrix.branch }}
         uses: actions/checkout@v4
