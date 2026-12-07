@@ -36,10 +36,10 @@
             const path_to_root = "../../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../../searchindex-285547b1.js";
+            window.path_to_searchindex_js = "../../searchindex-8d767cad.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../../toc-404c79fe.js"></script>
+        <script src="../../toc-24e957ad.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -271,7 +271,12 @@ the same-named branch of the <code>cardano-ledger</code> upstream repository. Th
 block format currently used on the https://www.musashi.network/ Leios testnet.</p>
 </blockquote>
 <h3 id="changed-dijkstra-header_body"><a class="header" href="#changed-dijkstra-header_body">Changed dijkstra header_body</a></h3>
-<pre><code class="language-cddl">header_body =
+<pre><code class="language-cddl">; This is one byte more than the size the transaction fee is based on.
+eb_references = nonempty_omap&lt;hash32, uint .size 4&gt;
+
+header = [header_body, body_signature : kes_signature]
+
+header_body =
   [ block_number                   : block_number
   , slot                           : slot
   , prev_hash                      : hash32/ nil
@@ -280,36 +285,31 @@ block format currently used on the https://www.musashi.network/ Leios testnet.</
   , vrf_result                     : vrf_cert
   , block_body_size                : uint .size 4
   , block_body_hash                : hash32                           ; merkle triple root
-  , operational_cert
-  , header_version_info
-  , block_body_contains_leios_cert : bool
-  , eb_references_announcement     : eb_references_announcement/ nil
-  ]
 </code></pre>
 <p>with</p>
+<pre><code class="language-cddl">header_version_info =
+  [ highest_supported_major_version : uint .size 4
+  , self_reported_software_tag : uint .size 4
+  ]
+</code></pre>
+<h3 id="changed-dijkstra-block"><a class="header" href="#changed-dijkstra-block">Changed dijkstra block</a></h3>
 <pre><code class="language-cddl">eb_references_announcement =
   [ eb_hash : hash32
   , eb_size : uint .size 4 ; size of the EB references
   ]
-</code></pre>
-<h3 id="changed-dijkstra-block"><a class="header" href="#changed-dijkstra-block">Changed dijkstra block</a></h3>
-<pre><code class="language-cddl">block_body =
-  [ transactions      : [* block_transaction]
-  , leios_certificate : leios_certificate/ nil
-  , peras_certificate : peras_certificate/ nil
-  ]
+
 </code></pre>
 <p>with</p>
-<pre><code class="language-cddl">leios_certificate =
-  [ signers   : bytes .size (0 .. 8192) ;bitfield with up to 65536 entries
-  , signature : leios_signature
-  ]
+<pre><code class="language-cddl">  )
 
-leios_signature = bytes .size 48
+starting_account_balance_intervals =
+  {+ reward_account =&gt; account_balance_interval}
+
+leios_certificate =
 </code></pre>
 </div>
 
-<script>window.LEIOS_PAGES = {"consensus/leios-committee.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
+<script>window.LEIOS_PAGES = {"consensus/leios-committee.html": "new", "consensus/leios-relaying.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
 
                     </main>
 

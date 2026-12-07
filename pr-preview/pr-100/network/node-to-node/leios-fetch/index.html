@@ -36,10 +36,10 @@
             const path_to_root = "../../../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../../../searchindex-285547b1.js";
+            window.path_to_searchindex_js = "../../../searchindex-8d767cad.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../../../toc-404c79fe.js"></script>
+        <script src="../../../toc-24e957ad.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -242,8 +242,8 @@ the data.</p>
 <tr><td style="text-align: left">StIdle</td><td style="text-align: left">MsgDone</td><td></td><td style="text-align: left">End</td></tr>
 <tr><td style="text-align: left">StIdle</td><td style="text-align: left">MsgLeiosBlockRequest</td><td><code>point</code></td><td style="text-align: left">StBlock</td></tr>
 <tr><td style="text-align: left">StBlock</td><td style="text-align: left">MsgLeiosBlock</td><td><code>endorser_block</code></td><td style="text-align: left">StIdle</td></tr>
-<tr><td style="text-align: left">StIdle</td><td style="text-align: left">MsgLeiosBlockTxsRequest</td><td><code>point</code>, <code>bitmaps</code></td><td style="text-align: left">StBlockTxs</td></tr>
-<tr><td style="text-align: left">StBlockTxs</td><td style="text-align: left">MsgLeiosBlockTxs</td><td><code>tx_list</code></td><td style="text-align: left">StIdle</td></tr>
+<tr><td style="text-align: left">StIdle</td><td style="text-align: left">MsgLeiosBlockTxsRequest</td><td><code>point</code>, <code>txs_bitmap</code></td><td style="text-align: left">StBlockTxs</td></tr>
+<tr><td style="text-align: left">StBlockTxs</td><td style="text-align: left">MsgLeiosBlockTxs</td><td><code>txs</code></td><td style="text-align: left">StIdle</td></tr>
 </tbody>
 </table>
 </div>
@@ -252,7 +252,7 @@ the data.</p>
 <pre><code class="language-cddl">;; messages.cddl
 ; The messages of the LeiosFetch mini-protocol
 ;
-; TODO Upstream this from ouroboroso-consensus into cardano-blueprint and not
+; TODO Upstream this from ouroboros-consensus into cardano-blueprint and not
 ; only sync it using a GHA workflow
 
 leiosFetchMessage
@@ -265,8 +265,9 @@ leiosFetchMessage
 msgDone                 = [0]
 msgLeiosBlockRequest    = [1, point]
 msgLeiosBlock           = [2, endorser_block]
-msgLeiosBlockTxsRequest = [3, point, bitmaps]
-msgLeiosBlockTxs        = [4, tx_list]
+
+msgLeiosBlockTxsRequest = [3, point, txs_bitmap] ; 'txs_bitmap' MUST name at least one transaction offset, and only offsets that the endorser block ('point') has.
+msgLeiosBlockTxs        = [4, txs] ; 'txs' MUST include exactly the transactions requested with 'msgLeiosBlockTxsRequest', in the order requested.
 
 point = [base.slotno, eb_hash]
 eb_hash = base.hash
@@ -278,15 +279,35 @@ eb_hash = base.hash
 ; blocks are not allowed to be used across era boundaries.
 endorser_block = #6.24(bytes .cbor dijkstra.eb_references)
 
-; Inspired by roaring bitmaps: 64-tx window index to 64-bit presence bitmaps
-bitmaps = { * uint .size 2 =&gt; uint .size 8 }
+; Chunked sparse bitmap: Chunk index to that chunk's presence bitmap, one
+; bit per tx, the most significant bit naming the chunk's first tx. Every
+; chunk is exactly 8 bytes (64 bits), as CIP-0164 specifies.
+;
+; The bitmap's total width is 17152 bits, which is 17142 (maxTxsPerEndorserBlock)
+; rounded up to a multiple of 64.
+; There MUST be at least one and at most 268 chunks.
+;
+; Chunk indices MUST be:
+; 1. strictly ascending (so also without duplicates),
+; 2. in range from [0,267] (first 0, last 267, inclusive).
+;
+; Chunk bitmaps MUST be non-zero (must name an index).
+;
+; Examples:
+; 1. First chunk naming first 3 transactions [0,2] = 0xe0_00_00_00_00_00_00_00 (0xe0 = 0b1110_0000)
+; 2. Last chunk (267) naming all 54 of its valid txs [17088,17141] = 0xff_ff_ff_ff_ff_ff_fc_00 (0xfc = 0b1111_1100)
+txs_bitmap = { + uint .size 2 =&gt; bytes .size 8 }
 
-tx_list = [ *tx.tx ]
+; Non-empty list of transactions.
+;
+; The number of entries MUST be less than or equal to 17142 (maxTxsPerEndorserBlock).
+; All requested transactions MUST be listed in the order they were requested.
+txs = [ +tx ]
 
 ; Endorsed transactions as CBOR-in-CBOR to indicate that neither fetch clients
 ; nor servers will decode this. However, consensus components like leios voting
-; logic or block adoption will need to decode these using the approriate era.
-; Currently only dikjstra is supported.
+; logic or block adoption will need to decode these using the appropriate era.
+; Currently only Dijkstra is supported.
 tx = #6.24(bytes .cbor dijkstra.block_transaction)
 
 ;# include dijkstra as dijkstra
@@ -296,19 +317,19 @@ tx = #6.24(bytes .cbor dijkstra.block_transaction)
 <p>Several encodings satisfy the CDDL. Nodes write exactly one, and accept any
 the CDDL admits, within the size limits below.</p>
 <ul>
-<li>Every message, <code>point</code> and <code>tx_list</code> is a definite-length array. Integers
-and lengths take their shortest form.</li>
+<li>Every message, <code>point</code> and <code>tx_list</code> is a definite-length array. Integers and
+lengths take their shortest form.</li>
 <li><code>endorser_block</code> is tag 24 around a definite-length byte string holding the
 endorser block exactly as its producer serialised it.</li>
 <li>Each transaction in <code>tx_list</code> is tag 24 around a definite-length byte string
 holding the transaction in its block encoding.</li>
-<li><code>bitmaps</code> is an indefinite-length map. Its indices ascend strictly, stay
-below ⌈max transactions per endorser block / 64⌉, and map to non-zero
-bitmaps. The most significant bit of the bitmap at index <code>i</code> names
-transaction <code>64·i</code>, the least significant <code>64·i + 63</code>.</li>
-<li><code>MsgLeiosBlockTxs</code> carries every requested transaction, in ascending order
-of offset. A server that does not hold one of them closes the connection
-instead of replying in part.</li>
+<li><code>bitmaps</code> is an indefinite-length map. Its indices ascend strictly, stay below
+⌈max transactions per endorser block / 64⌉, and map to non-zero bitmaps. The
+most significant bit of the bitmap at index <code>i</code> names transaction <code>64·i</code>, the
+least significant <code>64·i + 63</code>.</li>
+<li><code>MsgLeiosBlockTxs</code> carries every requested transaction, in ascending order of
+offset. A server that does not hold one of them closes the connection instead
+of replying in part.</li>
 </ul>
 <p>A <code>MsgLeiosBlock</code> is thus at most the maximum endorser block size plus 10
 bytes. Clients request at most 500 kB of transactions at a time; this is not a
@@ -321,23 +342,17 @@ stores without decoding them, and a client checks the hash and size, both
 known before decoding, before it decodes anything.</li>
 <li><strong>No era tag or version.</strong> Both sides know the era from the slot of the
 announcing block, as an endorser block is certified only in its own era.
-Whoever decodes the bytes, for voting or block application, decodes them
-for that era.</li>
-<li><strong>Block encoding of transactions.</strong> It carries the <code>is_valid</code> flag, which
-the mempool encoding lacks.</li>
-<li><strong>Definite lengths, shortest forms.</strong> The framing around the payloads then
-has a known size, so the byte limits per state can be tight, and a
-declared count above its bound is rejected before anything is allocated.</li>
+Whoever decodes the bytes, for voting or block application, decodes them for
+that era.</li>
+<li><strong>Block encoding of transactions.</strong> It carries the <code>is_valid</code> flag, which the
+mempool encoding lacks.</li>
+<li><strong>Definite lengths, shortest forms.</strong> The framing around the payloads then has
+a known size, so the byte limits per state can be tight, and a declared count
+above its bound is rejected before anything is allocated.</li>
 <li><strong>An indefinite-length bitmap map.</strong> Kept as first specified; a definite
 length would save at most one byte.</li>
 </ul>
-<blockquote class="blockquote-tag blockquote-tag-note">
-<p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p>
-<p>Catch-up oriented batch requests were once expected here
-(<code>MsgLeiosBlockRangeRequest</code> and its replies). They were never implemented
-and are no longer planned, so they are not specified.</p>
-</blockquote>
-<script>window.LEIOS_PAGES = {"consensus/leios-committee.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
+<script>window.LEIOS_PAGES = {"consensus/leios-committee.html": "new", "consensus/leios-relaying.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
 
                     </main>
 

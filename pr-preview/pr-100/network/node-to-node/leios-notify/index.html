@@ -36,10 +36,10 @@
             const path_to_root = "../../../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../../../searchindex-285547b1.js";
+            window.path_to_searchindex_js = "../../../searchindex-8d767cad.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../../../toc-404c79fe.js"></script>
+        <script src="../../../toc-24e957ad.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -203,10 +203,10 @@ fetching them via <a href="../leios-fetch/README.html">LeiosFetch</a>. The proto
 intended to run in a pipelined fashion where the client issues multiple
 <code>MsgRequestNext</code> even before receiving a notification, so that the server can
 push announcements to downstream peers with minimal latency.</p>
-<blockquote class="blockquote-tag blockquote-tag-warning">
-<p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>Warning</p>
-<p>TODO: Add more detail about admitted pipeline depth and other punishable requirements</p>
-</blockquote>
+<p>A node relays what it receives over <code>LeiosNotify</code> to its own downstream peers,
+and holds its upstream peers to the <a href="#protocol-rules">protocol rules</a> below.
+Which announcements and votes it relays, and for how long, is the subject of
+<a href="../../../consensus/leios-relaying.html">Relaying Leios announcements and votes</a>.</p>
 <h2 id="state-machine"><a class="header" href="#state-machine">State machine</a></h2>
 <pre class="mermaid">graph LR
    classDef client color:black,fill:PaleGreen,stroke:DarkGreen;
@@ -237,13 +237,13 @@ under light load there may be nothing to announce for a long while. A node
 being demoted from hot to warm has a bounded time to shut the protocol down
 cleanly, and losing that race costs the whole connection rather than just this
 mini-protocol.</p>
-<p>Two messages resolve that. <code>MsgCanceled</code> lets the server answer “nothing for
-you” and hand agency back, so the client is never stranded in <code>StBusy</code>. And
-<code>MsgQuit</code> lets the client declare it is leaving without first draining the
-replies it has outstanding – it may be pipelining many requests, and waiting
-for each in turn would make shutdown latency a function of pipeline depth. The
-server closes with <code>MsgDone</code>, so termination is a two-step handshake rather
-than a unilateral act by either side.</p>
+<p>Two messages resolve that. <code>MsgQuit</code> lets the client declare it is leaving
+without first draining the replies it has outstanding – it may be pipelining
+many requests, and waiting for each in turn would make shutdown latency a
+function of pipeline depth. <code>MsgCanceled</code> then lets the server answer each of
+those requests with “nothing for you” and hand agency back, so the client is
+never stranded in <code>StBusy</code>. The server closes with <code>MsgDone</code>, so termination is
+a two-step handshake rather than a unilateral act by either side.</p>
 <h3 id="state-agencies"><a class="header" href="#state-agencies">State agencies</a></h3>
 <div class="table-wrapper">
 <table>
@@ -275,12 +275,79 @@ than a unilateral act by either side.</p>
 </tbody>
 </table>
 </div>
+<h2 id="protocol-rules"><a class="header" href="#protocol-rules">Protocol rules</a></h2>
+<p>Each rule below describes something an honest node never does. A node that
+finds its peer breaking one disconnects from it. Without these rules, a peer
+could send arbitrarily many bogus messages, each of which the node would have
+to process, and might relay. Where a rule depends on the wall clock, its bound
+is wider than what an honest node sends by enough to absorb clock skew and
+transmission time, so that an honest peer is never disconnected.</p>
+<p>The rules are judged per peer: whether a peer sent something before depends
+only on what that peer sent, not on what the node received from other peers.</p>
+<h3 id="requests-and-termination"><a class="header" href="#requests-and-termination">Requests and termination</a></h3>
+<ul>
+<li>A client has at most 1000 <code>MsgLeiosNotificationRequestNext</code> outstanding. A
+server disconnects a client that sends more.</li>
+<li>A server sends <code>MsgCanceled</code> only in reply to the requests that were
+outstanding when the client sent <code>MsgQuit</code>.</li>
+</ul>
+<h3 id="announcements"><a class="header" href="#announcements">Announcements</a></h3>
+<p>The announcement in <code>MsgLeiosBlockAnnouncement</code> is an RB header. A client
+disconnects its peer if the announcement</p>
+<ul>
+<li>does not announce an EB;</li>
+<li>is one the peer has announced before, or the third of its election, i.e. of
+the slot and the pool that issued it – a second one exposes an equivocation,
+which honest nodes relay, and a third one adds nothing;</li>
+<li>fails protocol-level header validation out of the context of a chain: the
+election proof, the KES signature and the header’s size, but not that its
+operational certificate counter is at most one more than the last one seen,
+which only a chain can tell;</li>
+<li>is in a slot outside the forecast range of the client’s immutable tip, or
+before it;</li>
+<li>is from the future, by more than the clock skew a node tolerates, as
+ChainSync judges a header. One from the near future is delayed until its slot
+begins;</li>
+<li>arrives more than 10 minutes after its slot began. A node relays an
+announcement only until 5 minutes after its slot began.</li>
+</ul>
+<h3 id="offers"><a class="header" href="#offers">Offers</a></h3>
+<p>A client disconnects its peer if a <code>MsgLeiosBlockOffer</code> or
+<code>MsgLeiosBlockTxsOffer</code></p>
+<ul>
+<li>offers an EB that the peer has not announced to it;</li>
+<li>is the peer’s second offer of the same kind for that EB;</li>
+<li>is for a slot before the client’s immutable tip;</li>
+<li>for <code>MsgLeiosBlockOffer</code>, claims a size of zero, or more than the ledger
+allows an EB to have in that slot.</li>
+</ul>
+<h3 id="votes"><a class="header" href="#votes">Votes</a></h3>
+<p>A client disconnects its peer if a vote in <code>MsgLeiosVotes</code></p>
+<ul>
+<li>is for an announcing RB that the peer has not announced to it, which also
+rules out a vote in a slot without Leios;</li>
+<li>is the peer’s second vote of the same seat in the same slot;</li>
+<li>arrives before its voting period begins, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord">3</span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">hdr</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> after its slot
+began, by more than the clock skew a node tolerates;</li>
+<li>arrives after its deadline, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord">3</span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">hdr</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">vote</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">diff</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>
+after its slot began, by more than a grace of 60 seconds, or is in a slot
+before the client’s immutable tip;</li>
+<li>is for a seat that holds no key in its election’s committee, or its signature
+does not verify under that key. A node need only verify a vote of a seat it
+has no vote of yet, as it relays only the first valid vote of a seat in a
+slot; see
+<a href="../../../consensus/leios-relaying.html">Relaying Leios announcements and votes</a>.</li>
+</ul>
+<p>A vote that arrives early, but within the clock skew, is valid, and a node
+relays it once its voting period has begun by its own clock. A vote that
+arrives after its deadline, but within the grace, is valid too, but too late
+to relay or count.</p>
 <h2 id="codecs"><a class="header" href="#codecs">Codecs</a></h2>
 <p>The messages depicted in the state machine follow this CDDL specification:</p>
 <pre><code class="language-cddl">;; messages.cddl
 ; The messages of the LeiosNotify mini-protocol
 ;
-; TODO Upstream this from ouroboroso-consensus into cardano-blueprint and not
+; TODO Upstream this from ouroboros-consensus into cardano-blueprint and not
 ; only sync it using a GHA workflow
 
 leiosNotifyMessage
@@ -323,7 +390,7 @@ vote =
 <p>See <a href="https://github.com/cardano-foundation/CIPs/tree/master/CIP-0164#leios-mini-protocols">CIP-0164</a>
 for the rationale behind these messages.</p>
 </blockquote>
-<script>window.LEIOS_PAGES = {"consensus/leios-committee.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
+<script>window.LEIOS_PAGES = {"consensus/leios-committee.html": "new", "consensus/leios-relaying.html": "new", "ledger/concepts/blocks.html": "modified", "network/node-to-node/leios-fetch/index.html": "new", "network/node-to-node/leios-notify/index.html": "new"};</script>
 
                     </main>
 
