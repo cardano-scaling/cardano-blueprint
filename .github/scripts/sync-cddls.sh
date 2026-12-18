@@ -37,6 +37,7 @@ consensus)
 		"node-to-node/txsubmission2/txId.cddl src/network/node-to-node/txsubmission2/txid.cddl"
 		"node-to-node/leiosfetch/leiosFetch.cddl src/network/node-to-node/leios-fetch/messages.cddl"
 		"node-to-node/leiosnotify/leiosNotify.cddl src/network/node-to-node/leios-notify/messages.cddl"
+		"node-to-client/localtxmonitor/tx.cddl src/client/node-to-client/tx-monitor/localtxmonitortx.cddl"
 	)
 	;;
 *)

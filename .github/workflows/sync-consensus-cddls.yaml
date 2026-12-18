@@ -38,4 +38,5 @@ jobs:
             Automated update of the hard-fork combinator CDDLs from
             [`IntersectMBO/ouroboros-consensus@${{ matrix.branch }}`](https://github.com/IntersectMBO/ouroboros-consensus/tree/${{ matrix.branch }}/ouroboros-consensus-cardano/cddl):
             `src/codecs/base.cddl` and the block, header, tx and txid modules
-            under `src/network/node-to-node`.
+            under `src/network/node-to-node`, plus the LocalTxMonitor tx module
+            under `src/client/node-to-client`.

@@ -14,5 +14,5 @@ These mini-protocols are:
 - [Handshake](<>): to negotiate the versions used in the connection,
 - [LocalTxSubmission](<>): to submit transactions to the network,
 - [LocalStateQuery](state-query): to query for information about the ledger state,
-- [TxMonitor](<>): to monitor the status of transactions,
+- [LocalTxMonitor](tx-monitor): to monitor the transactions in the node's mempool,
 - [LocalChainSync](<>): to retrieve chains of blocks from the node.
