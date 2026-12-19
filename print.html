@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-8ed200ab.js";
+            window.path_to_searchindex_js = "searchindex-64d9bc2d.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-24e957ad.js"></script>
@@ -1141,16 +1141,15 @@ txSizeInBytes   = base.word32
 for each of the eras. Note that in Byron there are 4 alternatives for
 a transaction ID:</p>
 <pre><code class="language-cddl">;; txid.cddl
-; TODO(geo2a): why are this order? Why babbage is last?
 txId =
   base.ns8&lt;byronTxId,
            shelley.transaction_id,
            allegra.transaction_id,
            mary.transaction_id,
            alonzo.transaction_id,
+           babbage.transaction_id,
            conway.transaction_id,
-           dijkstra.transaction_id,
-           babbage.transaction_id&gt;
+           dijkstra.transaction_id&gt;
 
 byronTxId = [0, byron.txid]
           / [1, byron.certificateid]
