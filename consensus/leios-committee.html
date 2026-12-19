@@ -36,7 +36,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-313653e2.js";
+            window.path_to_searchindex_js = "../searchindex-8ed200ab.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-24e957ad.js"></script>
@@ -223,6 +223,8 @@ of any particular implementation, so that all nodes agree.</p>
 <code>bls_key</code> in its stake-pool registration certificate (a ledger, Dijkstra-era
 structure — see <a href="../ledger/eras/dijkstra.cddl"><code>dijkstra.cddl</code></a>):</p>
 <pre><code class="language-cddl">
+stake_credential = credential
+
 pool_keyhash = hash28
 
 pool_registration_cert = (3, pool_params)
@@ -238,8 +240,6 @@ pool_params =
   ,   reward_account : reward_account
   ,   pool_owners    : set&lt;addr_keyhash&gt;
   ,   relays         : [* relay]
-  ,   pool_metadata  : pool_metadata/ nil
-  )
 </code></pre>
 <ul>
 <li>The key pair is <strong>BLS12-381</strong> in the <em>minimal-signature-size</em> configuration:
@@ -323,12 +323,12 @@ offline, keyless, or too slow to vote.</p>
 <p>A <a href="../ledger/eras/dijkstra.cddl">block body</a> may carry a <code>leios_certificate</code>
 attesting the EB announced by (a recent) block header. The certificate records
 <em>which</em> committee seats voted and an aggregate of their signatures:</p>
-<pre><code class="language-cddl">  )
+<pre><code class="language-cddl">    , ? 5 : [* plutus_v4_script]
+    }
+  )
 
 starting_account_balance_intervals =
   {+ reward_account =&gt; account_balance_interval}
-
-leios_certificate =
 </code></pre>
 <ul>
 <li><code>signers</code> is a <strong>bitfield</strong> over seat indices: bit <code>i</code> set means the committee

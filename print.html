@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-313653e2.js";
+            window.path_to_searchindex_js = "searchindex-8ed200ab.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-24e957ad.js"></script>
@@ -2374,6 +2374,8 @@ of any particular implementation, so that all nodes agree.</p>
 <code>bls_key</code> in its stake-pool registration certificate (a ledger, Dijkstra-era
 structure — see <a href="ledger/eras/dijkstra.cddl"><code>dijkstra.cddl</code></a>):</p>
 <pre><code class="language-cddl">
+stake_credential = credential
+
 pool_keyhash = hash28
 
 pool_registration_cert = (3, pool_params)
@@ -2389,8 +2391,6 @@ pool_params =
   ,   reward_account : reward_account
   ,   pool_owners    : set&lt;addr_keyhash&gt;
   ,   relays         : [* relay]
-  ,   pool_metadata  : pool_metadata/ nil
-  )
 </code></pre>
 <ul>
 <li>The key pair is <strong>BLS12-381</strong> in the <em>minimal-signature-size</em> configuration:
@@ -2474,12 +2474,12 @@ offline, keyless, or too slow to vote.</p>
 <p>A <a href="ledger/eras/dijkstra.cddl">block body</a> may carry a <code>leios_certificate</code>
 attesting the EB announced by (a recent) block header. The certificate records
 <em>which</em> committee seats voted and an aggregate of their signatures:</p>
-<pre><code class="language-cddl">  )
+<pre><code class="language-cddl">    , ? 5 : [* plutus_v4_script]
+    }
+  )
 
 starting_account_balance_intervals =
   {+ reward_account =&gt; account_balance_interval}
-
-leios_certificate =
 </code></pre>
 <ul>
 <li><code>signers</code> is a <strong>bitfield</strong> over seat indices: bit <code>i</code> set means the committee
@@ -3167,7 +3167,9 @@ block format currently used on the https://www.musashi.network/ Leios testnet.</
 </blockquote>
 <h3 id="changed-dijkstra-header_body"><a class="header" href="#changed-dijkstra-header_body">Changed dijkstra header_body</a></h3>
 <pre><code class="language-cddl">; This is one byte more than the size the transaction fee is based on.
-eb_references = nonempty_omap&lt;hash32, uint .size 4&gt;
+; The order of entries is significant and must be preserved.
+; Duplicate transaction hashes are not allowed.
+eb_references = nonempty_omap_sized16&lt;hash32, uint .size 4&gt;
 
 header = [header_body, body_signature : kes_signature]
 
@@ -3178,29 +3180,27 @@ header_body =
   , issuer_vkey                    : vkey
   , vrf_vkey                       : vrf_vkey
   , vrf_result                     : vrf_cert
-  , block_body_size                : uint .size 4
-  , block_body_hash                : hash32                           ; merkle triple root
 </code></pre>
 <p>with</p>
-<pre><code class="language-cddl">header_version_info =
+<pre><code class="language-cddl">signature = bytes .size 64
+
+header_version_info =
   [ highest_supported_major_version : uint .size 4
-  , self_reported_software_tag : uint .size 4
-  ]
 </code></pre>
 <h3 id="changed-dijkstra-block"><a class="header" href="#changed-dijkstra-block">Changed dijkstra block</a></h3>
-<pre><code class="language-cddl">eb_references_announcement =
+<pre><code class="language-cddl">  ]
+
+eb_references_announcement =
   [ eb_hash : hash32
   , eb_size : uint .size 4 ; size of the EB references
-  ]
-
 </code></pre>
 <p>with</p>
-<pre><code class="language-cddl">  )
+<pre><code class="language-cddl">    , ? 5 : [* plutus_v4_script]
+    }
+  )
 
 starting_account_balance_intervals =
   {+ reward_account =&gt; account_balance_interval}
-
-leios_certificate =
 </code></pre>
 </div>
 
