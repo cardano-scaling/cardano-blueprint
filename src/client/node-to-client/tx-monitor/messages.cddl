@@ -1,0 +1,53 @@
+;
+; LocalTxMonitor mini-protocol.
+;
+
+localTxMonitorMessage
+  = msgDone
+  / msgAcquire
+  / msgAwaitAcquire
+  / msgAcquired
+  / msgNextTx
+  / msgReplyNextTx
+  / msgHasTx
+  / msgReplyHasTx
+  / msgGetSizes
+  / msgReplyGetSizes
+  / msgGetMeasures
+  / msgReplyGetMeasures
+  / msgRelease
+
+msgDone             = [0]
+
+msgAcquire          = [1]
+; Sent from StAcquired instead of StIdle, with the same encoding.
+msgAwaitAcquire     = msgAcquire
+msgAcquired         = [2, base.slotno]
+
+msgRelease          = [3]
+
+msgNextTx           = [5]
+msgReplyNextTx      = [6] / [6, localTxMonitorTx.tx]
+
+msgHasTx            = [7, txId.txId]
+msgReplyHasTx       = [8, bool]
+
+msgGetSizes         = [9]
+msgReplyGetSizes    = [10, [capacityInBytes, sizeInBytes, numberOfTxs]]
+capacityInBytes     = base.word32
+sizeInBytes         = base.word32
+numberOfTxs         = base.word32
+
+msgGetMeasures      = [11]
+msgReplyGetMeasures = [12, txCount, {* measureName => sizeAndCapacity}]
+txCount             = base.word32
+measureName         = "transaction_bytes"
+                    / "ex_units_memory"
+                    / "ex_units_steps"
+                    / "reference_scripts_bytes"
+                    / text
+sizeAndCapacity     = [size: int, capacity: int]
+
+;# import localtxmonitortx as localTxMonitorTx
+;# import txid as txId
+;# import base as base

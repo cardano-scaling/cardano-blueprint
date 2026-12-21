@@ -8,8 +8,9 @@
 # The era CDDL files are the vendored copies under src/ledger/eras, kept in
 # sync with cardano-ledger by .github/workflows/sync-ledger-cddls.yaml. Only
 # byron is downloaded: it lives elsewhere upstream and is frozen. The
-# hard-fork combinator modules (base, block, header, tx, txid) are likewise kept
-# in sync with ouroboros-consensus by .github/workflows/sync-consensus-cddls.yaml.
+# hard-fork combinator modules (base, block, header, tx, txid,
+# localtxmonitortx) are likewise kept in sync with ouroboros-consensus by
+# .github/workflows/sync-consensus-cddls.yaml.
 # On a branch named like one upstream, .github/workflows/sync-branch-cddls.yaml
 # takes them from that branch instead.
 #
@@ -30,6 +31,7 @@ LOCAL_MODULES=(
   src/network/node-to-node/chainsync/header.cddl
   src/network/node-to-node/txsubmission2/tx.cddl
   src/network/node-to-node/txsubmission2/txid.cddl
+  src/client/node-to-client/tx-monitor/localtxmonitortx.cddl
   src/ledger/eras/allegra.cddl
   src/ledger/eras/alonzo.cddl
   src/ledger/eras/babbage.cddl
@@ -69,6 +71,10 @@ LOCAL_MODULES=(
 
 @test "client/node-to-client/state-query/messages.cddl" {
   validate_cddl src/client/node-to-client/state-query/messages.cddl
+}
+
+@test "client/node-to-client/tx-monitor/messages.cddl" {
+  validate_cddl src/client/node-to-client/tx-monitor/messages.cddl
 }
 
 setup_file() {

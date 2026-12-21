@@ -13,7 +13,7 @@ By @ch1bo
   - Transactions / blocks should quite naturally be CBOR encoded.
 - The Haskell implementation of ledger (`cardano-ledger`) is conformance tested against the Agda model
   - According to Andre not exactly THE agda model that is also checked for correctness (is it?), but an equivalence checked derivation of the agda model that aligns better with the implementation state-wise
-  - These conformance tests can be found [here](https://github.com/IntersectMBO/cardano-ledger/blob/master/libs/cardano-ledger-conformance/test/Test/Cardano/Ledger/Conformance/Spec/Conway.hs#L35)
+  - These conformance tests can be found [here](https://github.com/IntersectMBO/cardano-ledger/blob/8483f1f109843dab33bb84fe70295cba5499ee60/libs/cardano-ledger-conformance/test/Test/Cardano/Ledger/Conformance/Spec/Conway.hs#L35)
 - Matthias mentions that there were quite a few uncaught bugs for Conway (used to be better?)
   - While its nice to have generated test scenarios and that conformance test suite, we should not rely _only_ on it
 - There are also hand-crafted test cases in the `cardano-ledger` implementation
@@ -23,7 +23,7 @@ By @ch1bo
   - Test vectors have proven to be useful in the past: for [plutus](https://github.com/IntersectMBO/plutus/tree/master/plutus-conformance) and [aiken](https://github.com/aiken-lang/aiken/tree/main/examples/acceptance_tests/script_context/v3)
   - Needs to be usable by multiple implementations / languages - not require to integrate with Haskell to _use_
   - Instead of creating a tool right away, try to assemble a few good test vectors that can directly be used by `amaru` and other implementations
-  - We suspect the hand-written test scenarios ([example](https://github.com/IntersectMBO/cardano-ledger/blob/master/eras/alonzo/impl/testlib/Test/Cardano/Ledger/Alonzo/Imp/UtxowSpec/Valid.hs#L131)) provide a "better signal to noise ratio" than the [conformance test suite generators](https://github.com/IntersectMBO/cardano-ledger/blob/master/libs/cardano-ledger-conformance/src/Test/Cardano/Ledger/Conformance/ExecSpecRule/Core.hs#L424-L443)
+  - We suspect the hand-written test scenarios ([example](https://github.com/IntersectMBO/cardano-ledger/blob/master/eras/alonzo/impl/testlib/Test/Cardano/Ledger/Alonzo/Imp/UtxowSpec/Valid.hs#L131)) provide a "better signal to noise ratio" than the [conformance test suite generators](https://github.com/IntersectMBO/cardano-ledger/blob/8483f1f109843dab33bb84fe70295cba5499ee60/libs/cardano-ledger-conformance/src/Test/Cardano/Ledger/Conformance/ExecSpecRule/Core.hs#L424-L443)
   - We should piggy-back on the `cardano-ledger` test scenarios and dump test vectors when running them (e.g. in a patched version on a fork)
   - Test vectors should consist of
     - starting ledger state

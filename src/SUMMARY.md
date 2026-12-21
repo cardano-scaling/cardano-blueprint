@@ -41,7 +41,7 @@
     - [Handshake](<>)
     - [LocalStateQuery](client/node-to-client/state-query/README.md)
     - [LocalTxSubmission](<>)
-    - [TxMonitor](<>)
+    - [LocalTxMonitor](client/node-to-client/tx-monitor/README.md)
     - [LocalChainSync](<>)
   - [UTxO-RPC](client/utxo-rpc/README.md)
 - [Codec basics](codecs/README.md)
