@@ -19,6 +19,13 @@ intended to run in a pipelined fashion where the client issues multiple
 `MsgRequestNext` even before receiving a notification, so that the server can
 push announcements to downstream peers with minimal latency.
 
+An `announcement` is a block header, and it is identified by that header's hash:
+votes for the announced EB sign it (see [Leios
+committee](../../../consensus/leios-committee.md)), and two different headers of
+one block producer for the same slot are an equivocation, for which honest nodes
+do not vote. See also [Dijkstra header
+hash](../../../ledger/concepts/blocks.md#changed-dijkstra-header-hash).
+
 A node relays what it receives over `LeiosNotify` to its own downstream peers,
 and holds its upstream peers to the [protocol rules](#protocol-rules) below.
 Which announcements and votes it relays, and for how long, is the subject of
